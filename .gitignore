@@ -1,0 +1,38 @@
+#!/usr/bin/env python3
+"""
+bingo.py - 簡單的命令列 Bingo（賓果）遊戲
+
+用法:
+    python bingo.py
+
+操作:
+    Enter  : 抽下一個號碼
+    a      : 自動抽直到 Bingo
+    q      : 離開
+"""
+import random
+import sys
+
+COLUMNS = ['B', 'I', 'N', 'G', 'O']
+RANGES = {
+    'B': range(1, 16),
+    'I': range(16, 31),
+    'N': range(31, 46),
+    'G': range(46, 61),
+    'O': range(61, 76),
+}
+
+def generate_card():
+    # 產生 5x5 卡片，N 列中間為 Free（標記）
+    card = [[None]*5 for _ in range(5)]
+    for col_idx, col in enumerate(COLUMNS):
+        nums = random.sample(list(RANGES[col]), 5)
+        for row_idx in range(5):
+            card[row_idx][col_idx] = {'num': nums[row_idx], 'marked': False}
+    # 中間格 Free
+    card[2][2]['num'] = 'FREE'
+    card[2][2]['marked'] = True
+    return card
+
+def print_card(card):
+    header = ' '.join(f"{c
